@@ -1,0 +1,31 @@
+name: Feature request
+description: Something you'd like RobloxKeeper to do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One rule shapes every feature: RobloxKeeper stays **outside** Roblox. Nothing that injects into the client,
+        reads or writes its memory, or edits Roblox's files will be added - that is what keeps it clear of the
+        anti-cheat. Ideas that work through Windows itself (input, screenshots, Roblox's own website launch) fit.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation in the game, and what's annoying about it today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you picture it working. Rough is fine.
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Game, if it's for one in particular

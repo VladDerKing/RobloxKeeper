@@ -1,0 +1,83 @@
+name: Bug report
+description: Something RobloxKeeper does wrong, or doesn't do when it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Before you file, check the [FAQ](https://github.com/VladDerKing/RobloxKeeper#faq) -
+        most "clients keep closing" reports are answered there, and the Activity log usually names the cause.
+
+        **Never paste a `.ROBLOSECURITY` cookie or a Discord webhook link here.** Either one lets anyone who reads
+        it use your account or post into your channel. RobloxKeeper's **Copy log** leaves both out.
+
+  - type: input
+    id: version
+    attributes:
+      label: RobloxKeeper version
+      description: Shown next to the name in the title bar, and at the top of **Copy log**.
+      placeholder: "1.3.3"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: roblox
+    attributes:
+      label: How Roblox is installed
+      options:
+        - Desktop app from roblox.com
+        - Microsoft Store app (not supported)
+        - Through Bloxstrap, Fishstrap or another launcher
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part
+      options:
+        - Anti-AFK nudge
+        - Multi-instance
+        - Account manager / launching
+        - Following a player
+        - Watchers
+        - Macros or rules
+        - Hunt mode
+        - Performance / memory
+        - Updates or Start with Windows
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Start RobloxKeeper, light is green
+        2. Launch two accounts from Accounts
+        3. ...
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Press **Copy log** in RobloxKeeper and paste it here. It holds versions, settings and client events - no cookies, no webhook link. Account names and your Windows user folder can appear in it; edit them out if you'd rather.
+      render: text

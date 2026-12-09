@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help setting it up
+    url: https://github.com/VladDerKing/RobloxKeeper/discussions
+    about: Ask in Discussions - other players may have hit the same thing.
+  - name: FAQ
+    url: https://github.com/VladDerKing/RobloxKeeper#faq
+    about: Clients closing, antivirus warnings, watchers not firing - answered here.
+  - name: Security problem
+    url: https://github.com/VladDerKing/RobloxKeeper/security/advisories/new
+    about: Report it privately, not as a public issue.

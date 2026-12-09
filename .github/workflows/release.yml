@@ -102,6 +102,32 @@ jobs:
           ---
           "@ | Out-File notes.md -Encoding utf8
 
+      # The release page is what most people land on, so it leads with what
+      # changed: the "## <version>" section of CHANGELOG.md, then the
+      # verification header above. A missing section is a warning, not a
+      # failure - the binary is still worth publishing.
+      - name: Put this version's CHANGELOG.md section first
+        shell: pwsh
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          $lines = if (Test-Path CHANGELOG.md) { @(Get-Content CHANGELOG.md -Encoding utf8) } else { @() }
+          $start = -1
+          for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i].Trim() -eq "## $v") { $start = $i; break }
+          }
+          if ($start -lt 0) {
+            Write-Host "::warning::CHANGELOG.md has no '## $v' section - the release notes will not say what changed."
+            exit 0
+          }
+          $body = [System.Collections.Generic.List[string]]::new()
+          for ($j = $start + 1; $j -lt $lines.Count -and -not $lines[$j].StartsWith('## '); $j++) {
+            $body.Add($lines[$j])
+          }
+          $changes = ($body -join "`n").Trim()
+          $download = "**Download:** ``RobloxKeeper.exe`` below - run it before you open Roblox. Already on an older version? It offers this one when it starts."
+          $header = Get-Content notes.md -Raw -Encoding utf8
+          "## What's new in $v`n`n$changes`n`n$download`n`n$header" | Out-File notes.md -Encoding utf8
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}

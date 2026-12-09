@@ -2,10 +2,10 @@
 
 **Keep your Roblox accounts online, run as many as you like, and send them where you want.**
 
-A small Windows app that sits in your tray and looks after your Roblox clients. It stops the
-20-minute idle kick, lets you open several Roblox windows at once, launches any of your saved
-accounts straight into a game, and can keep an eye on the screen for you. One `.exe`, nothing
-to install.
+A small Windows app that sits in your tray and looks after your Roblox clients: **anti-AFK**,
+**multi-instance** and an **account manager** in one. It stops the 20-minute idle kick, lets you
+open several Roblox windows at once, launches any of your saved accounts straight into a game,
+and can keep an eye on the screen for you. One `.exe`, nothing to install.
 
 [![Build](https://github.com/VladDerKing/RobloxKeeper/actions/workflows/build.yml/badge.svg)](https://github.com/VladDerKing/RobloxKeeper/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/VladDerKing/RobloxKeeper?color=7a6ff0)](https://github.com/VladDerKing/RobloxKeeper/releases/latest)
@@ -42,8 +42,8 @@ If RobloxKeeper saves you a kick, a **star** helps other players find it.
 - Save your accounts once, then launch one or a whole group with a click. No signing out, no
   pasting links.
 - Send them to any server, the emptiest or the busiest ones, all into the same server,
-  straight into a friend's server, or into a private server from its link. Tick *Keep following* and they'll go after that friend every
-  time they switch servers.
+  straight into a friend's server, or into a private server from its link. Tick *Keep following*
+  and they'll go after that friend every time they switch servers.
 - Every account gets its own browser, in dark mode, for finding games and joining friends.
 
 **Watches the screen for you**
@@ -134,10 +134,11 @@ you shouldn't have to take that on trust:
 > workflow produced is attested, so checking a local `build.bat` output returns `HTTP 404: Not Found`.
 > That is the expected answer, not a failure. See the caveat at the end of this section.
 
-Download it somewhere of its own so it can't be confused with a local build:
+Download the latest release somewhere of its own so it can't be confused with a local build (put a
+tag such as `v1.3.3` after `download` to fetch an older one):
 
 ```bat
-gh release download v1.3.0 --repo VladDerKing/RobloxKeeper --dir "%TEMP%\rk-verify"
+gh release download --repo VladDerKing/RobloxKeeper --dir "%TEMP%\rk-verify"
 ```
 
 - **Check the build provenance.** Every release carries a signed attestation tying that exact exe to the
@@ -192,7 +193,8 @@ That compiles the production sources together with `tests\` into a console runne
 the same `csc.exe` as `build.bat` - so the code under test is the code that ships, and there is no
 framework or package to install. CI runs it on every push, and a failing test fails the build.
 
-To publish a new version (maintainers):
+To publish a new version (maintainers), first add a `## 1.4.2` section to [CHANGELOG.md](CHANGELOG.md) -
+the release workflow copies it into the release notes - then run:
 
 ```bat
 release.bat 1.4.2
@@ -214,6 +216,7 @@ src/
   MainForm.Install.cs    Roblox reinstall detection, version switching, repair
   MutexKeeper.cs         the queue-wait that holds ROBLOX_singletonMutex
   ClientTracker.cs       finds clients, tells "starting" from "stuck"
+  GhostWatch.cs          which window-less clients are really leaked, by how long the window has been gone
   GhostCleaner.cs        ends leaked window-less clients
   PerformanceManager.cs  per-client priority, EcoQoS, the memory limit and trim
   NudgeMethod.cs         what each nudge sends, and which keys are safe to send
@@ -222,6 +225,8 @@ src/
   ClientTuneDialog.cs    the per-client Tune window
   RobloxInstall.cs       version folders, protocol registration, shortcuts, launchers
   AppSettings.cs         settings.txt load/save
+  Autostart.cs           Start with Windows: the Task Scheduler task, and the Run list as a fallback
+  LeftoverFiles.cs       removes files earlier versions left behind
   Updater.cs             self-update against the GitHub releases API
   SelfSwap.cs            putting a new version in place by renaming - no script
   AssemblyInfo.cs        the exe's name, version and author in Properties > Details
@@ -272,12 +277,13 @@ src/
   WindowSizer.cs         every client the size of the first
   RobloxLog.cs           reading what Roblox writes about itself
   RobloxLogWatch.cs      following the logs as clients join and drop
-tests/
-  Harness.cs             the dependency-free test runner (test.bat)
-  *Tests.cs              one file per unit under test
   Controls.cs            Card, ScrollPanel, dark-theme widget builders
   ThemedControls.cs      owner-drawn checkbox, toggle, stepper and picker
   Theme.cs               colours
+  Animator.cs            a value easing toward its target, behind every animation
+tests/
+  Harness.cs             the dependency-free test runner (test.bat)
+  *Tests.cs              one file per unit under test
 ```
 
 Windows draws checkboxes, spinners and combo buttons with the system theme, which puts white boxes and
@@ -409,6 +415,12 @@ That's the nudge. Switch the key profile or raise the interval if it bothers you
 
 **Do I need to keep RobloxKeeper open?**
 Yes - the mutex is only held while the app runs. Closing it releases the mutex (already-open clients stay open, but the next client you launch will single-instance again).
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md). The one hard
+rule: RobloxKeeper stays outside Roblox, so nothing that injects, reads or writes game memory, or edits
+Roblox's files. Security issues go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## License
 

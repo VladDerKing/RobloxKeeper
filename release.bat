@@ -40,6 +40,14 @@ if not errorlevel 1 (
     exit /b 1
 )
 
+rem The release notes are taken from CHANGELOG.md. Without a section for this
+rem version the release page would not say what changed.
+powershell -NoProfile -Command "if (-not (@(Get-Content -LiteralPath '%ROOT%CHANGELOG.md' -ErrorAction Stop) | Where-Object { $_.Trim() -eq '## %VERSION%' })) { exit 1 }" >nul 2>&1
+if errorlevel 1 (
+    echo CHANGELOG.md has no "## %VERSION%" line - add this version's notes there first.
+    exit /b 1
+)
+
 echo [1/5] Setting APP_VERSION to %VERSION% ...
 powershell -NoProfile -Command "$f = '%ROOT%src\AppInfo.cs'; $c = Get-Content $f -Raw; $c = $c -replace 'APP_VERSION = \".+?\"', 'APP_VERSION = \"%VERSION%\"'; Set-Content $f -Value $c -Encoding UTF8"
 if errorlevel 1 goto :fail
