@@ -80,7 +80,7 @@ if errorlevel 1 goto :fail
 echo.
 echo Done - GitHub Actions is now building and publishing v%VERSION%.
 echo Watch it here:
-echo   https://github.com/VladDerK1ng/RobloxKeeper/actions
+echo   https://github.com/VladDerKing/RobloxKeeper/actions
 exit /b 0
 
 :fail

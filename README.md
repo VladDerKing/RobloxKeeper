@@ -7,8 +7,8 @@ A small Windows app that sits in your tray and looks after your Roblox clients. 
 accounts straight into a game, and can keep an eye on the screen for you. One `.exe`, nothing
 to install.
 
-[![Build](https://github.com/VladDerK1ng/RobloxKeeper/actions/workflows/build.yml/badge.svg)](https://github.com/VladDerK1ng/RobloxKeeper/actions/workflows/build.yml)
-[![Latest release](https://img.shields.io/github/v/release/VladDerK1ng/RobloxKeeper?color=7a6ff0)](https://github.com/VladDerK1ng/RobloxKeeper/releases/latest)
+[![Build](https://github.com/VladDerKing/RobloxKeeper/actions/workflows/build.yml/badge.svg)](https://github.com/VladDerKing/RobloxKeeper/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/VladDerKing/RobloxKeeper?color=7a6ff0)](https://github.com/VladDerKing/RobloxKeeper/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-blueviolet)
@@ -19,7 +19,7 @@ to install.
 
 ## Download
 
-Grab `RobloxKeeper.exe` from the **[latest release](https://github.com/VladDerK1ng/RobloxKeeper/releases/latest)**
+Grab `RobloxKeeper.exe` from the **[latest release](https://github.com/VladDerKing/RobloxKeeper/releases/latest)**
 and run it before you open Roblox. That's all. It keeps itself up to date after that, and asks
 before it installs anything.
 
@@ -162,14 +162,14 @@ you shouldn't have to take that on trust:
 Download it somewhere of its own so it can't be confused with a local build:
 
 ```bat
-gh release download v1.3.0 --repo VladDerK1ng/RobloxKeeper --dir "%TEMP%\rk-verify"
+gh release download v1.3.0 --repo VladDerKing/RobloxKeeper --dir "%TEMP%\rk-verify"
 ```
 
 - **Check the build provenance.** Every release carries a signed attestation tying that exact exe to the
   commit and workflow run that produced it:
 
   ```bat
-  gh attestation verify "%TEMP%\rk-verify\RobloxKeeper.exe" --repo VladDerK1ng/RobloxKeeper
+  gh attestation verify "%TEMP%\rk-verify\RobloxKeeper.exe" --repo VladDerKing/RobloxKeeper
   ```
 
   A pass prints the source repository, the commit it was built from, and the workflow that built it.
@@ -363,7 +363,7 @@ with a small hidden batch script in your temp folder that waited for the app to 
 files and deleted itself - and that is exactly what a lot of malware does too. Since 1.3.2 there's no
 script at all: the update is checked against the checksum published with the release and swapped in
 by renaming. So get **1.3.2 or newer straight from the
-[releases page](https://github.com/VladDerK1ng/RobloxKeeper/releases/latest)** rather than through the
+[releases page](https://github.com/VladDerKing/RobloxKeeper/releases/latest)** rather than through the
 old version's update button, which would still use the old way one last time. If Windows Security
 already took it, you can put it back under *Protection history* once you've checked the download (see
 [Verifying a download](#verifying-a-download)). Every release is built by GitHub from the code you can

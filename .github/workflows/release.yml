@@ -70,7 +70,7 @@ jobs:
 
       # A signed, public record that this exact exe came out of this exact
       # commit in this repository, verifiable with:
-      #   gh attestation verify RobloxKeeper.exe --repo VladDerK1ng/RobloxKeeper
+      #   gh attestation verify RobloxKeeper.exe --repo VladDerKing/RobloxKeeper
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v2
         with:
